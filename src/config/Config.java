@@ -6,14 +6,11 @@ import java.sql.SQLException;
 
 public class Config {
 
-    // Kinahanglan ang path sa imong SQLite file. 
-    // Pananglitan: "jdbc:sqlite:washme_db.db" 
-    // Siguroha nga ang .db file naa sa sulod sa imong project folder.
+    // SQLite file will be created in the project root folder automatically.
     private static final String URL = "jdbc:sqlite:laundry.db";
 
     public static Connection getConnection() throws SQLException {
         try {
-            // SQLite Driver class name
             Class.forName("org.sqlite.JDBC");
             return DriverManager.getConnection(URL);
         } catch (ClassNotFoundException e) {
@@ -23,10 +20,8 @@ public class Config {
 
     public static void log(int userId, String userName, String role,
                            String action, String details, String status) {
-        String sql = "INSERT INTO audit_logs " +
-                     "(user_id, user_name, role, action, details, status) " +
+        String sql = "INSERT INTO audit_logs (user_id, user_name, role, action, details, status) " +
                      "VALUES (?,?,?,?,?,?)";
-        
         try (Connection c = getConnection();
              java.sql.PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setInt(1, userId);

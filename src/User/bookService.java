@@ -17,6 +17,10 @@ public class bookService extends javax.swing.JFrame {
     public bookService() {
         initComponents();
     }
+
+    bookService(int catId, String serviceName, double base, double perKg) {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
     private void openPayment(String service, double price) {
     User.payment p = new User.payment(service, price);
     p.setVisible(true);  // ✅ para mobukas ang payment window

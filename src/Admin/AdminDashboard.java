@@ -16,6 +16,40 @@ public class AdminDashboard extends javax.swing.JFrame {
      */
     public AdminDashboard() {
         initComponents();
+        
+        
+        javax.swing.table.DefaultTableModel model =
+        (javax.swing.table.DefaultTableModel) jTable1.getModel();
+
+    // Set columns
+    model.setColumnIdentifiers(new String[]{
+        "Booking ID", "Customer", "Service", "Weight (kg)",
+        "Total (₱)", "Status", "Date"
+    });
+    model.setRowCount(0);
+
+    String sql = "SELECT b.id, b.customer_name, b.service_name, " +
+                 "b.weight_kg, b.total_amount, b.status, b.created_at " +
+                 "FROM bookings b ORDER BY b.created_at DESC LIMIT 50";
+
+    try (java.sql.Connection conn = config.Config.getConnection();
+         java.sql.Statement st = conn.createStatement();
+         java.sql.ResultSet rs = st.executeQuery(sql)) {
+        while (rs.next()) {
+            model.addRow(new Object[]{
+                rs.getInt("id"),
+                rs.getString("customer_name"),
+                rs.getString("service_name"),
+                rs.getDouble("weight_kg"),
+                String.format("%.2f", rs.getDouble("total_amount")),
+                rs.getString("status"),
+                rs.getTimestamp("created_at")
+            });
+        }
+    } catch (java.sql.SQLException e) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Error loading data: " + e.getMessage());
+    }
     }
 
     /**
@@ -72,6 +106,7 @@ public class AdminDashboard extends javax.swing.JFrame {
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
         jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        jButton1.setBackground(new java.awt.Color(51, 102, 255));
         jButton1.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         jButton1.setText("USER MANAGEMENT");
         jButton1.addActionListener(new java.awt.event.ActionListener() {
@@ -81,20 +116,44 @@ public class AdminDashboard extends javax.swing.JFrame {
         });
         jPanel3.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 160, -1, 50));
 
+        jButton4.setBackground(new java.awt.Color(0, 102, 255));
         jButton4.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
-        jButton4.setText("MY PROFILE");
+        jButton4.setText("LOG OUT");
+        jButton4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton4ActionPerformed(evt);
+            }
+        });
         jPanel3.add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 400, 170, 50));
 
+        jButton5.setBackground(new java.awt.Color(0, 102, 255));
         jButton5.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         jButton5.setText("MANAGE SETTINGS");
+        jButton5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton5ActionPerformed(evt);
+            }
+        });
         jPanel3.add(jButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 340, 170, 50));
 
+        jButton6.setBackground(new java.awt.Color(0, 102, 255));
         jButton6.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         jButton6.setText("MANAGE LOGS");
+        jButton6.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton6ActionPerformed(evt);
+            }
+        });
         jPanel3.add(jButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 280, 170, 50));
 
+        jButton7.setBackground(new java.awt.Color(51, 102, 255));
         jButton7.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         jButton7.setText("TRANSACTION");
+        jButton7.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton7ActionPerformed(evt);
+            }
+        });
         jPanel3.add(jButton7, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 220, 170, 50));
 
         jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/honored one.png"))); // NOI18N
@@ -108,8 +167,100 @@ public class AdminDashboard extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
+      new Admin.UserManagement().setVisible(true);
+    this.dispose();
     }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+        int confirm = javax.swing.JOptionPane.showConfirmDialog(this,
+        "Are you sure you want to log out?",
+        "Log Out", javax.swing.JOptionPane.YES_NO_OPTION);
+    if (confirm == javax.swing.JOptionPane.YES_OPTION) {
+        config.Config.log(
+            util.Session.userId,
+            util.Session.fullName,
+            util.Session.role,
+            "LOGOUT", "Admin logged out", "success");
+        util.Session.clear();
+        new Main.landing().setVisible(true);
+        this.dispose();
+    }
+    }//GEN-LAST:event_jButton4ActionPerformed
+
+    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+        javax.swing.JOptionPane.showMessageDialog(this,
+        "Settings module coming soon.", "Settings",
+        javax.swing.JOptionPane.INFORMATION_MESSAGE);
+    }//GEN-LAST:event_jButton5ActionPerformed
+
+    private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
+       javax.swing.JTextArea textArea = new javax.swing.JTextArea(20, 60);
+    textArea.setEditable(false);
+    textArea.setFont(new java.awt.Font("Monospaced", 0, 12));
+
+    StringBuilder sb = new StringBuilder();
+    sb.append(String.format("%-20s %-15s %-10s %-20s %s\n",
+        "TIMESTAMP", "USER", "ROLE", "ACTION", "DETAILS"));
+
+
+    String sql = "SELECT timestamp, user_name, role, action, details, status " +
+                 "FROM audit_logs ORDER BY timestamp DESC LIMIT 100";
+    try (java.sql.Connection conn = config.Config.getConnection();
+         java.sql.Statement st = conn.createStatement();
+         java.sql.ResultSet rs = st.executeQuery(sql)) {
+        while (rs.next()) {
+            sb.append(String.format("%-20s %-15s %-10s %-20s %s\n",
+                rs.getTimestamp("timestamp").toString().substring(0, 19),
+                rs.getString("user_name"),
+                rs.getString("role"),
+                rs.getString("action"),
+                rs.getString("details")));
+        }
+    } catch (java.sql.SQLException e) {
+        sb.append("Error: ").append(e.getMessage());
+    }
+
+    textArea.setText(sb.toString());
+    javax.swing.JOptionPane.showMessageDialog(this,
+        new javax.swing.JScrollPane(textArea),
+        "Audit Logs", javax.swing.JOptionPane.PLAIN_MESSAGE);
+
+
+    }//GEN-LAST:event_jButton6ActionPerformed
+
+    private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
+          javax.swing.JTextArea textArea = new javax.swing.JTextArea(20, 70);
+    textArea.setEditable(false);
+    textArea.setFont(new java.awt.Font("Monospaced", 0, 12));
+
+    StringBuilder sb = new StringBuilder();
+    sb.append(String.format("%-6s %-15s %-12s %-10s %-10s %-12s\n",
+        "ID", "CUSTOMER", "BOOKING ID", "AMOUNT", "METHOD", "STATUS"));
+    
+
+    String sql = "SELECT id, customer_name, booking_id, amount_paid, " +
+                 "payment_method, status FROM payments ORDER BY created_at DESC";
+    try (java.sql.Connection conn = config.Config.getConnection();
+         java.sql.Statement st = conn.createStatement();
+         java.sql.ResultSet rs = st.executeQuery(sql)) {
+        while (rs.next()) {
+            sb.append(String.format("%-6d %-15s %-12d ₱%-9.2f %-10s %-12s\n",
+                rs.getInt("id"),
+                rs.getString("customer_name"),
+                rs.getInt("booking_id"),
+                rs.getDouble("amount_paid"),
+                rs.getString("payment_method"),
+                rs.getString("status")));
+        }
+    } catch (java.sql.SQLException e) {
+        sb.append("Error: ").append(e.getMessage());
+    }
+
+    textArea.setText(sb.toString());
+    javax.swing.JOptionPane.showMessageDialog(this,
+        new javax.swing.JScrollPane(textArea),
+        "All Transactions", javax.swing.JOptionPane.PLAIN_MESSAGE);
+    }//GEN-LAST:event_jButton7ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -160,4 +311,7 @@ public class AdminDashboard extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTable1;
     // End of variables declaration//GEN-END:variables
+
 }
+    
+

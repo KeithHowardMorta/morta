@@ -16,6 +16,8 @@ public class UserDashboard extends javax.swing.JFrame {
      */
     public UserDashboard() {
         initComponents();
+        loadWelcome();
+    loadRecentBookings();
     }
 
     /**
@@ -37,6 +39,8 @@ public class UserDashboard extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -46,15 +50,20 @@ public class UserDashboard extends javax.swing.JFrame {
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel2.setFont(new java.awt.Font("Trebuchet MS", 1, 14)); // NOI18N
-        jLabel2.setText("Admin Dashboard");
+        jLabel2.setText("USER DASHBOARD");
         jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 158, 121, 30));
 
-        signUpButton.setBackground(new java.awt.Color(255, 255, 255));
+        signUpButton.setBackground(new java.awt.Color(0, 102, 255));
         signUpButton.setFont(new java.awt.Font("Yu Gothic", 1, 16)); // NOI18N
         signUpButton.setText("HOME");
         signUpButton.setBorderPainted(false);
         signUpButton.setFocusPainted(false);
-        jPanel1.add(signUpButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 226, 204, 45));
+        signUpButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                signUpButtonActionPerformed(evt);
+            }
+        });
+        jPanel1.add(signUpButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 200, 204, 45));
 
         signUpButton1.setBackground(new java.awt.Color(51, 102, 255));
         signUpButton1.setFont(new java.awt.Font("Yu Gothic", 1, 16)); // NOI18N
@@ -66,7 +75,7 @@ public class UserDashboard extends javax.swing.JFrame {
                 signUpButton1ActionPerformed(evt);
             }
         });
-        jPanel1.add(signUpButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 289, 204, 45));
+        jPanel1.add(signUpButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 260, 204, 45));
 
         signUpButton2.setBackground(new java.awt.Color(51, 102, 255));
         signUpButton2.setFont(new java.awt.Font("Yu Gothic", 1, 16)); // NOI18N
@@ -78,20 +87,30 @@ public class UserDashboard extends javax.swing.JFrame {
                 signUpButton2ActionPerformed(evt);
             }
         });
-        jPanel1.add(signUpButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 352, 202, 45));
+        jPanel1.add(signUpButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 320, 202, 45));
 
         signUpButton3.setBackground(new java.awt.Color(51, 102, 255));
         signUpButton3.setFont(new java.awt.Font("Yu Gothic", 1, 16)); // NOI18N
         signUpButton3.setText("PAYMENT");
         signUpButton3.setBorderPainted(false);
         signUpButton3.setFocusPainted(false);
-        jPanel1.add(signUpButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 415, 202, 45));
+        signUpButton3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                signUpButton3ActionPerformed(evt);
+            }
+        });
+        jPanel1.add(signUpButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 380, 202, 45));
 
         signUpButton5.setBackground(new java.awt.Color(51, 102, 255));
         signUpButton5.setFont(new java.awt.Font("Yu Gothic", 1, 16)); // NOI18N
-        signUpButton5.setText("Profile");
+        signUpButton5.setText("LOG OUT");
         signUpButton5.setBorderPainted(false);
         signUpButton5.setFocusPainted(false);
+        signUpButton5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                signUpButton5ActionPerformed(evt);
+            }
+        });
         jPanel1.add(signUpButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 480, 204, 45));
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/honored one.png"))); // NOI18N
@@ -109,17 +128,86 @@ public class UserDashboard extends javax.swing.JFrame {
 
         getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 0, 670, 130));
 
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+
+            }
+        ));
+        jScrollPane1.setViewportView(jTable1);
+
+        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 130, 670, 440));
+
         pack();
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     private void signUpButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_signUpButton2ActionPerformed
-        // TODO add your handling code here:
+       new User.mybookings().setVisible(true);
+    this.dispose();
     }//GEN-LAST:event_signUpButton2ActionPerformed
 
     private void signUpButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_signUpButton1ActionPerformed
-        // TODO add your handling code here:
+        new User.category().setVisible(true);
+    this.dispose();
     }//GEN-LAST:event_signUpButton1ActionPerformed
+
+    private void signUpButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_signUpButton3ActionPerformed
+        javax.swing.JTextArea textArea = new javax.swing.JTextArea(15, 50);
+    textArea.setEditable(false);
+    textArea.setFont(new java.awt.Font("Monospaced", 0, 12));
+
+    StringBuilder sb = new StringBuilder();
+    sb.append(String.format("%-6s %-12s %-10s %-10s %-12s\n",
+        "ID", "BOOKING #", "AMOUNT", "METHOD", "STATUS"));
+   
+
+    String sql = "SELECT id, booking_id, amount_paid, payment_method, status " +
+                 "FROM payments WHERE customer_id = ? ORDER BY created_at DESC";
+    try (java.sql.Connection conn = config.Config.getConnection();
+         java.sql.PreparedStatement ps = conn.prepareStatement(sql)) {
+        ps.setInt(1, util.Session.userId);
+        java.sql.ResultSet rs = ps.executeQuery();
+        boolean found = false;
+        while (rs.next()) {
+            found = true;
+            sb.append(String.format("%-6d %-12d ₱%-9.2f %-10s %-12s\n",
+                rs.getInt("id"),
+                rs.getInt("booking_id"),
+                rs.getDouble("amount_paid"),
+                rs.getString("payment_method"),
+                rs.getString("status").toUpperCase()));
+        }
+        if (!found) sb.append("No payment records found.");
+    } catch (java.sql.SQLException e) {
+        sb.append("Error: ").append(e.getMessage());
+    }
+
+    textArea.setText(sb.toString());
+    javax.swing.JOptionPane.showMessageDialog(this,
+        new javax.swing.JScrollPane(textArea),
+        "My Payments", javax.swing.JOptionPane.PLAIN_MESSAGE);
+    }//GEN-LAST:event_signUpButton3ActionPerformed
+
+    private void signUpButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_signUpButtonActionPerformed
+        loadRecentBookings();
+    }//GEN-LAST:event_signUpButtonActionPerformed
+
+    private void signUpButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_signUpButton5ActionPerformed
+        int confirm = javax.swing.JOptionPane.showConfirmDialog(this,
+        "Are you sure you want to log out?",
+        "Log Out", javax.swing.JOptionPane.YES_NO_OPTION);
+    if (confirm == javax.swing.JOptionPane.YES_OPTION) {
+        config.Config.log(util.Session.userId,
+            util.Session.fullName, util.Session.role,
+            "LOGOUT", "Customer logged out", "success");
+        util.Session.clear();
+        new Main.landing().setVisible(true);
+        this.dispose();
+    }
+    }//GEN-LAST:event_signUpButton5ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -147,6 +235,9 @@ public class UserDashboard extends javax.swing.JFrame {
             java.util.logging.Logger.getLogger(UserDashboard.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
         //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
@@ -162,10 +253,52 @@ public class UserDashboard extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable jTable1;
     private javax.swing.JButton signUpButton;
     private javax.swing.JButton signUpButton1;
     private javax.swing.JButton signUpButton2;
     private javax.swing.JButton signUpButton3;
     private javax.swing.JButton signUpButton5;
     // End of variables declaration//GEN-END:variables
+
+    private void loadRecentBookings() {
+        jLabel3.setText("WELCOME, " + util.Session.fullName.toUpperCase() + "!");
+    }
+
+    private void loadWelcome() {
+        javax.swing.table.DefaultTableModel model =
+        (javax.swing.table.DefaultTableModel) jTable1.getModel();
+
+    model.setColumnIdentifiers(new String[]{
+        "Booking #", "Service", "Weight (kg)",
+        "Total (₱)", "Delivery", "Status", "Date"
+    });
+    model.setRowCount(0);
+
+    String sql = "SELECT id, service_name, weight_kg, total_amount, " +
+                 "delivery_requested, status, created_at " +
+                 "FROM bookings WHERE customer_id = ? " +
+                 "ORDER BY created_at DESC";
+
+    try (java.sql.Connection conn = config.Config.getConnection();
+         java.sql.PreparedStatement ps = conn.prepareStatement(sql)) {
+        ps.setInt(1, util.Session.userId);
+        java.sql.ResultSet rs = ps.executeQuery();
+        while (rs.next()) {
+            model.addRow(new Object[]{
+                rs.getInt("id"),
+                rs.getString("service_name"),
+                rs.getDouble("weight_kg"),
+                String.format("%.2f", rs.getDouble("total_amount")),
+                rs.getInt("delivery_requested") == 1 ? "Yes" : "No",
+                rs.getString("status").toUpperCase(),
+                rs.getTimestamp("created_at").toString().substring(0, 16)
+            });
+        }
+    } catch (java.sql.SQLException e) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Error loading bookings: " + e.getMessage());
+    }
+    }
 }

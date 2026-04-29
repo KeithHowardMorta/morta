@@ -29,16 +29,19 @@ public class logIn extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jPasswordField1 = new javax.swing.JPasswordField();
         jPanel2 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
         txtUsername = new javax.swing.JTextField();
-        txtPassword = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         jButton1 = new javax.swing.JButton();
         jCheckBox1 = new javax.swing.JCheckBox();
+        jPasswordField2 = new javax.swing.JPasswordField();
+
+        jPasswordField1.setText("jPasswordField1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -58,13 +61,6 @@ public class logIn extends javax.swing.JFrame {
         jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/amen.png"))); // NOI18N
         jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(-50, 20, 420, 330));
         jPanel1.add(txtUsername, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 100, 180, 40));
-
-        txtPassword.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtPasswordActionPerformed(evt);
-            }
-        });
-        jPanel1.add(txtPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 160, 180, 40));
 
         jLabel3.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
         jLabel3.setText("EMAIL:");
@@ -91,89 +87,64 @@ public class logIn extends javax.swing.JFrame {
         });
         jPanel1.add(jCheckBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 210, -1, -1));
 
+        jPasswordField2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jPasswordField2ActionPerformed(evt);
+            }
+        });
+        jPanel1.add(jPasswordField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 162, 180, 40));
+
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 110, 670, 380));
 
         pack();
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void txtPasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPasswordActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtPasswordActionPerformed
-
     private void jCheckBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox1ActionPerformed
-     String email = txtUsername.getText().trim();
-    String password = txtPassword.getText().trim();
-
-    if (email.isEmpty() || password.isEmpty()) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Please enter email and password.");
-        return;
-    }
-
-    try (java.sql.Connection conn = config.Config.getConnection()) {
-        String sql = "SELECT * FROM users WHERE email = ? AND password = ?";
-        java.sql.PreparedStatement ps = conn.prepareStatement(sql);
-        ps.setString(1, email);
-        ps.setString(2, password);
-        java.sql.ResultSet rs = ps.executeQuery();
-
-        if (rs.next()) {
-            User.payment.setCurrentUserId(rs.getInt("id"));
-            String role = rs.getString("role");
-            if (role.equals("admin")) {
-                new Admin.AdminDashboard().setVisible(true);
-            } else {
-                new User.bookService().setVisible(true);
-            }
-            this.dispose();
-        } else {
-            javax.swing.JOptionPane.showMessageDialog(this, "Invalid email or password.");
-        }
-    } catch (java.sql.SQLException e) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Database error: " + e.getMessage());
+    if (jCheckBox1.isSelected()) {
+        jPasswordField2.setEchoChar((char)0); // Makita ang password
+    } else {
+        jPasswordField2.setEchoChar('*'); // Matago ang password
     }
     }//GEN-LAST:event_jCheckBox1ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
  
                                             
-    // Gamiton nato ang .trim() para mawala ang extra spaces
-    String loginInput = txtUsername.getText().trim(); 
-    String passInput = txtPassword.getText().trim();
+   String email = txtUsername.getText().trim();
+    // Gamita ang jPasswordField2 kay mao nay ngalan sa imong field sa taas
+    String password = new String(jPasswordField2.getPassword()).trim();
 
-    if (loginInput.isEmpty() || passInput.isEmpty()) {
+    if (email.isEmpty() || password.isEmpty()) {
         javax.swing.JOptionPane.showMessageDialog(this, "Palihog kumpyuta ang Email ug Password.");
         return;
     }
 
-    // BASE SA IMONG SCREENSHOT: 
-    // Atong gamiton ang 'email' isip login identifier. 
-    // Kung gusto nimo 'username' ang gamiton, ilisdi ang 'email = ?' og 'username = ?'
     String sql = "SELECT * FROM users WHERE email = ? AND password = ?";
 
     try (java.sql.Connection conn = config.Config.getConnection();
          java.sql.PreparedStatement pst = conn.prepareStatement(sql)) {
 
-        pst.setString(1, loginInput);
-        pst.setString(2, passInput);
+        pst.setString(1, email);
+        pst.setString(2, password);
         java.sql.ResultSet rs = pst.executeQuery();
 
         if (rs.next()) {
-            // Kuhaa ang data base sa imong screenshot columns
-            int id = rs.getInt("user_id");
+            int id = rs.getInt("user_id"); // Siguroha kung 'id' ba o 'user_id' sa DB
             String role = rs.getString("role");
             String fullName = rs.getString("full_name");
 
-            // I-log ang action
+            // Log the action
             config.Config.log(id, fullName, role, "LOGIN", "Success", "SUCCESS");
 
-            // Redirect base sa role
             if (role.equalsIgnoreCase("admin")) {
-                new Admin.AdminDashboard().setVisible(true);
-            } else {
-                new User.bookService().setVisible(true);
-            }
-            this.dispose();
+    new Admin.AdminDashboard().setVisible(true);
+} else {
+    // KINI NGA LINE ANG USBA:
+    // Siguroha nga ang "User.category" mao ang saktong path
+    new User.category().setVisible(true); 
+}
+this.dispose();
             
         } else {
             javax.swing.JOptionPane.showMessageDialog(this, "Sayop nga Email o Password!", "Login Failed", javax.swing.JOptionPane.ERROR_MESSAGE);
@@ -181,12 +152,14 @@ public class logIn extends javax.swing.JFrame {
 
     } catch (java.sql.SQLException e) {
         javax.swing.JOptionPane.showMessageDialog(this, "Database Error: " + e.getMessage());
-    }
-
-                                   
+    }   
                                           
  
     }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jPasswordField2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jPasswordField2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jPasswordField2ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -232,7 +205,18 @@ public class logIn extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel4;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JTextField txtPassword;
+    private javax.swing.JPasswordField jPasswordField1;
+    private javax.swing.JPasswordField jPasswordField2;
     private javax.swing.JTextField txtUsername;
     // End of variables declaration//GEN-END:variables
+
+    private static class txtPassword {
+
+        private static Object getText() {
+            throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        }
+
+        public txtPassword() {
+        }
+    }
 }

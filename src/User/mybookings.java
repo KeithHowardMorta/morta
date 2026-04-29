@@ -16,6 +16,7 @@ public class mybookings extends javax.swing.JFrame {
      */
     public mybookings() {
         initComponents();
+         loadLatestBooking();
     }
 
     /**
@@ -33,6 +34,14 @@ public class mybookings extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jButton1 = new javax.swing.JButton();
+        jTextField1 = new javax.swing.JTextField();
+        jTextField2 = new javax.swing.JTextField();
+        jTextField3 = new javax.swing.JTextField();
+        jTextField4 = new javax.swing.JTextField();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -54,17 +63,67 @@ public class mybookings extends javax.swing.JFrame {
         jPanel2.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 320, -1, 10));
 
         jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/amen.png"))); // NOI18N
-        jPanel2.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, -10, 420, 320));
+        jPanel2.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(-50, 0, 420, 320));
 
         jButton1.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
-        jButton1.setText("EXIT");
+        jButton1.setText("DONE");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
         jPanel2.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(610, 290, 100, 40));
 
-        getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 110, 750, 370));
+        jTextField1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTextField1ActionPerformed(evt);
+            }
+        });
+        jPanel2.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 50, 170, 40));
+        jPanel2.add(jTextField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 110, 170, 40));
+        jPanel2.add(jTextField3, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 170, 170, 40));
+
+        jTextField4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTextField4ActionPerformed(evt);
+            }
+        });
+        jPanel2.add(jTextField4, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 230, 170, 40));
+
+        jLabel4.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
+        jLabel4.setText("EMAIL:");
+        jPanel2.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 60, -1, -1));
+
+        jLabel5.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
+        jLabel5.setText("CONTACT NO:");
+        jPanel2.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 130, -1, -1));
+
+        jLabel6.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
+        jLabel6.setText("TOTAL:");
+        jPanel2.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 190, -1, -1));
+
+        jLabel7.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
+        jLabel7.setText("STATUS:");
+        jPanel2.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 250, -1, -1));
+
+        getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 100, 750, 370));
 
         pack();
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField1ActionPerformed
+
+    private void jTextField4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField4ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField4ActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+         new User.category().setVisible(true);
+    this.dispose();
+    }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -106,7 +165,77 @@ public class mybookings extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
+    private javax.swing.JTextField jTextField1;
+    private javax.swing.JTextField jTextField2;
+    private javax.swing.JTextField jTextField3;
+    private javax.swing.JTextField jTextField4;
     // End of variables declaration//GEN-END:variables
+
+    private void loadLatestBooking() {
+         String sql = "SELECT b.id, b.service_name, b.total_amount, b.status, " +
+                 "a.email, a.full_name, " +
+                 "(SELECT p.status FROM payments p " +
+                 " WHERE p.booking_id = b.id ORDER BY p.created_at DESC LIMIT 1) " +
+                 "AS payment_status " +
+                 "FROM bookings b " +
+                 "JOIN accounts a ON a.id = b.customer_id " +
+                 "WHERE b.customer_id = ? " +
+                 "ORDER BY b.created_at DESC LIMIT 1";
+
+    try (java.sql.Connection conn = config.Config.getConnection();
+         java.sql.PreparedStatement ps = conn.prepareStatement(sql)) {
+        ps.setInt(1, util.Session.userId);
+        java.sql.ResultSet rs = ps.executeQuery();
+
+        if (rs.next()) {
+            // jTextField1 = Email
+            jTextField1.setText(rs.getString("email"));
+            jTextField1.setEditable(false);
+
+            // jTextField2 = Contact No — load from session or accounts
+            jTextField2.setText(util.Session.fullName);
+            jTextField2.setEditable(false);
+
+            // jTextField3 = Total
+            jTextField3.setText("₱" + String.format("%.2f",
+                rs.getDouble("total_amount")));
+            jTextField3.setEditable(false);
+
+            // jTextField4 = Status
+            String bookStatus    = rs.getString("status");
+            String paymentStatus = rs.getString("payment_status");
+            String display = "Order: " + bookStatus.toUpperCase();
+            if (paymentStatus != null)
+                display += " | Payment: " + paymentStatus.toUpperCase();
+            jTextField4.setText(display);
+            jTextField4.setEditable(false);
+
+            // Color-code status
+            if (bookStatus.equals("completed")) {
+                jTextField4.setBackground(new java.awt.Color(0, 200, 0));
+                jTextField4.setForeground(java.awt.Color.WHITE);
+            } else if (bookStatus.equals("cancelled")) {
+                jTextField4.setBackground(new java.awt.Color(220, 50, 50));
+                jTextField4.setForeground(java.awt.Color.WHITE);
+            } else {
+                jTextField4.setBackground(new java.awt.Color(255, 200, 0));
+            }
+        } else {
+            jTextField1.setText("No bookings found");
+            jTextField2.setText("-");
+            jTextField3.setText("-");
+            jTextField4.setText("-");
+        }
+
+    } catch (java.sql.SQLException e) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Error loading booking: " + e.getMessage());
+    }
+    }
 }

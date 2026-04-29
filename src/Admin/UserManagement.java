@@ -16,6 +16,8 @@ public class UserManagement extends javax.swing.JFrame {
      */
     public UserManagement() {
         initComponents();
+        loadWelcome();
+    loadRecentBookings();
     }
 
     /**
@@ -62,34 +64,64 @@ public class UserManagement extends javax.swing.JFrame {
         jButton5.setBackground(new java.awt.Color(51, 102, 255));
         jButton5.setFont(new java.awt.Font("Yu Gothic Medium", 1, 14)); // NOI18N
         jButton5.setText("ADD");
-        jPanel2.add(jButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 30, -1, -1));
+        jButton5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton5ActionPerformed(evt);
+            }
+        });
+        jPanel2.add(jButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 30, -1, -1));
 
         jButton2.setBackground(new java.awt.Color(51, 102, 255));
         jButton2.setFont(new java.awt.Font("Yu Gothic Medium", 1, 14)); // NOI18N
         jButton2.setText("UPDATE");
-        jPanel2.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 30, -1, -1));
+        jButton2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton2ActionPerformed(evt);
+            }
+        });
+        jPanel2.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 30, -1, -1));
 
         jButton6.setBackground(new java.awt.Color(51, 102, 255));
         jButton6.setFont(new java.awt.Font("Yu Gothic Medium", 1, 14)); // NOI18N
         jButton6.setText("DELETE");
-        jPanel2.add(jButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 30, -1, -1));
+        jButton6.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton6ActionPerformed(evt);
+            }
+        });
+        jPanel2.add(jButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 30, -1, -1));
 
         jButton7.setBackground(new java.awt.Color(51, 102, 255));
         jButton7.setFont(new java.awt.Font("Yu Gothic Medium", 1, 14)); // NOI18N
         jButton7.setText("REFRESH");
-        jPanel2.add(jButton7, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 30, -1, -1));
+        jButton7.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton7ActionPerformed(evt);
+            }
+        });
+        jPanel2.add(jButton7, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 30, -1, -1));
 
         getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 100, 750, 80));
 
         jButton3.setBackground(new java.awt.Color(51, 102, 255));
         jButton3.setFont(new java.awt.Font("Yu Gothic Medium", 1, 14)); // NOI18N
         jButton3.setText("Search");
+        jButton3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton3ActionPerformed(evt);
+            }
+        });
         getContentPane().add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 50, -1, -1));
         getContentPane().add(jTextField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 40, 360, 40));
 
         jButton8.setBackground(new java.awt.Color(51, 102, 255));
         jButton8.setFont(new java.awt.Font("Yu Gothic Medium", 1, 14)); // NOI18N
         jButton8.setText("Back to Dashboard");
+        jButton8.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton8ActionPerformed(evt);
+            }
+        });
         getContentPane().add(jButton8, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 50, -1, -1));
 
         jPanel4.setBackground(new java.awt.Color(204, 204, 204));
@@ -181,6 +213,60 @@ public class UserManagement extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_signUpButton2ActionPerformed
 
+    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+        javax.swing.JOptionPane.showMessageDialog(this, "Redirecting to Add User Form...");
+    
+    }//GEN-LAST:event_jButton5ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+      int selectedRow = jTable1.getSelectedRow();
+    if (selectedRow == -1) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Palihug pili og user sa table nga i-update.");
+        return;
+    }
+    
+    String userId = jTable1.getValueAt(selectedRow, 0).toString(); // Booking # or User ID
+    javax.swing.JOptionPane.showMessageDialog(this, "Update logic for User ID: " + userId);
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
+      int selectedRow = jTable1.getSelectedRow();
+    if (selectedRow == -1) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Palihug pili og user sa table nga i-delete.");
+        return;
+    }
+
+    int confirm = javax.swing.JOptionPane.showConfirmDialog(this, "Sigurado ka i-delete ni nimo?", "Confirm Delete", javax.swing.JOptionPane.YES_NO_OPTION);
+    
+    if (confirm == javax.swing.JOptionPane.YES_OPTION) {
+        String id = jTable1.getValueAt(selectedRow, 0).toString();
+        String sql = "DELETE FROM bookings WHERE id = ?"; // O 'accounts' kung user management ni
+        
+        try (java.sql.Connection conn = config.Config.getConnection();
+             java.sql.PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, id);
+            ps.executeUpdate();
+            javax.swing.JOptionPane.showMessageDialog(this, "Deleted Successfully!");
+            loadRecentBookings(); // Refresh table
+        } catch (java.sql.SQLException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Error deleting: " + e.getMessage());
+        }
+    }
+    }//GEN-LAST:event_jButton6ActionPerformed
+
+    private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton7ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void jButton8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton8ActionPerformed
+       new Admin.AdminDashboard().setVisible(true);
+    this.dispose();
+    }//GEN-LAST:event_jButton8ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -239,4 +325,49 @@ public class UserManagement extends javax.swing.JFrame {
     private javax.swing.JButton signUpButton4;
     private javax.swing.JButton signUpButton5;
     // End of variables declaration//GEN-END:variables
+
+    private void loadWelcome() {
+        jLabel3.setText("WELCOME, " + util.Session.fullName.toUpperCase() + "!");
 }
+
+private void loadRecentBookings() {
+    // Set up the table to show the customer's recent bookings
+    javax.swing.table.DefaultTableModel model =
+        (javax.swing.table.DefaultTableModel) jTable1.getModel();
+
+    model.setColumnIdentifiers(new String[]{
+        "Booking #", "Service", "Weight (kg)",
+        "Total (₱)", "Delivery", "Status", "Date"
+    });
+    model.setRowCount(0);
+
+    String sql = "SELECT id, service_name, weight_kg, total_amount, " +
+                 "delivery_requested, status, created_at " +
+                 "FROM bookings WHERE customer_id = ? " +
+                 "ORDER BY created_at DESC";
+
+    try (java.sql.Connection conn = config.Config.getConnection();
+         java.sql.PreparedStatement ps = conn.prepareStatement(sql)) {
+        ps.setInt(1, util.Session.userId);
+        java.sql.ResultSet rs = ps.executeQuery();
+        while (rs.next()) {
+            model.addRow(new Object[]{
+                rs.getInt("id"),
+                rs.getString("service_name"),
+                rs.getDouble("weight_kg"),
+                String.format("%.2f", rs.getDouble("total_amount")),
+                rs.getInt("delivery_requested") == 1 ? "Yes" : "No",
+                rs.getString("status").toUpperCase(),
+                rs.getTimestamp("created_at").toString().substring(0, 16)
+            });
+        }
+    } catch (java.sql.SQLException e) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Error loading bookings: " + e.getMessage());
+    }
+}
+}
+    
+
+    
+

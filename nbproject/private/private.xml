@@ -3,19 +3,19 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/Users/randy%20layao/Documents/NetBeansProjects/Laundry/src/Main/landing.java</file>
-            <file>file:/C:/Users/randy%20layao/Documents/NetBeansProjects/Laundry/src/Admin/AdminProfile.java</file>
-            <file>file:/C:/Users/randy%20layao/Documents/NetBeansProjects/Laundry/src/User/UserDashboard.java</file>
-            <file>file:/C:/Users/randy%20layao/Documents/NetBeansProjects/Laundry/src/User/mybookings.java</file>
-            <file>file:/C:/Users/randy%20layao/Documents/NetBeansProjects/Laundry/src/User/UserProfile.java</file>
-            <file>file:/C:/Users/randy%20layao/Documents/NetBeansProjects/Laundry/src/Admin/AdminDashboard.java</file>
-            <file>file:/C:/Users/randy%20layao/Documents/NetBeansProjects/Laundry/src/User/bookService.java</file>
-            <file>file:/C:/Users/randy%20layao/Documents/NetBeansProjects/Laundry/src/Main/logIn.java</file>
-            <file>file:/C:/Users/randy%20layao/Documents/NetBeansProjects/Laundry/src/Main/register.java</file>
-            <file>file:/C:/Users/randy%20layao/Documents/NetBeansProjects/Laundry/src/image/amen.png</file>
-            <file>file:/C:/Users/randy%20layao/Documents/NetBeansProjects/Laundry/src/User/payment.java</file>
-            <file>file:/C:/Users/randy%20layao/Documents/NetBeansProjects/Laundry/src/image/honored%20one.png</file>
-            <file>file:/C:/Users/randy%20layao/Documents/NetBeansProjects/Laundry/src/Admin/UserManagement.java</file>
+            <file>file:/C:/Users/keith/Videos/Laundry/src/User/mybookings.java</file>
+            <file>file:/C:/Users/keith/Videos/Laundry/src/util/Session.java</file>
+            <file>file:/C:/Users/keith/Videos/Laundry/src/config/Config.java</file>
+            <file>file:/C:/Users/keith/Videos/Laundry/src/Admin/AdminProfile.java</file>
+            <file>file:/C:/Users/keith/Videos/Laundry/src/Admin/UserManagement.java</file>
+            <file>file:/C:/Users/keith/Videos/Laundry/src/User/bookService.java</file>
+            <file>file:/C:/Users/keith/Videos/Laundry/src/Main/register.java</file>
+            <file>file:/C:/Users/keith/Videos/Laundry/src/Main/landing.java</file>
+            <file>file:/C:/Users/keith/Videos/Laundry/src/User/payment.java</file>
+            <file>file:/C:/Users/keith/Videos/Laundry/src/Main/logIn.java</file>
+            <file>file:/C:/Users/keith/Videos/Laundry/src/User/UserDashboard.java</file>
+            <file>file:/C:/Users/keith/Videos/Laundry/src/User/category.java</file>
+            <file>file:/C:/Users/keith/Videos/Laundry/src/Admin/AdminDashboard.java</file>
         </group>
     </open-files>
 </project-private>
